@@ -72,6 +72,7 @@
         <li><strong>本 App 没有账号体系</strong>，您无需注册或登录即可使用全部功能。</li>
         <li><strong>我们没有自建服务器</strong>。您的练习记录、计划进度、月薪、身体数据、日历忙闲等信息<strong>保存在您的设备上</strong>。如您使用 Apple Watch 版，练习记录、连胜、计划进度和会员状态会在您的 iPhone 与手表之间直接传送，不经过我们；月薪、金额、身体数据和日历忙闲不会发到手表。</li>
         <li><strong>本 App 使用友盟+ 统计 SDK。每次打开 App 时它都会启动，并向友盟+ 发送设备信息和启动、使用时长信息</strong>，包括您首次打开、还没有作出选择的时候，以及您选择不同意或关闭「使用统计」之后。您同意后，本 App 还会发送使用事件（用了哪些功能、每次练习的动作和次数等），用于改进产品。这些信息不含姓名、手机号、月薪、身体数据和日历内容，但含有能区分设备的标识，<strong>不是匿名信息</strong>。</li>
+        <li><strong>本 App 使用 RevenueCat 处理会员购买和会员状态，相关信息会传到并存储在美国。每次打开 App 时它都会启动</strong>，无论您是否购买会员、是否同意「使用统计」，都会发送随机生成的用户标识、设备标识和设备信息；您购买或恢复购买时，还会发送购买信息。详见第二条（四）。</li>
         <li>我们不会出售您的任何信息，也不会把它用于个性化广告。本 App 不含广告。友盟+ 如何使用它收集的信息，见第二条（三）。</li>
       </ol>
     </section>
@@ -196,7 +197,7 @@
       </ul>
       <p><strong>使用事件不包含</strong>：月薪、带薪练金额、小腿围、每周自评的答案、日历内容、昵称、分享图片。</p>
       <p><strong>友盟+ 如何使用这些信息</strong>：友盟+ 的隐私政策（2026 年 6 月 5 日生效）写明，它会对数据做去标识化等处理后用于分析和建模，并会与广告主、媒体等合作伙伴共享处理后的脱敏数据，用途包括优化广告投放和提升营销效果，但不会提供最终用户的个人身份信息。这部分由友盟+ 决定，请以其隐私政策为准。</p>
-      <p><strong>第三方 SDK 信息</strong>：</p>
+      <p><strong>第三方 SDK 信息</strong>（包括第（四）节的 RevenueCat）：</p>
       <span class="table-hint">左右滑动查看完整表格 →</span>
       <div class="table-wrap">
         <table class="table-wide">
@@ -217,12 +218,39 @@
               <td>设备标识、设备信息、网络信息、应用信息、使用情况，以及您同意后的使用事件</td>
               <td>友盟+ 隐私政策（以友盟官网最新版本为准：<a href="https://www.umeng.com/page/policy" target="_blank" rel="noopener noreferrer">https://www.umeng.com/page/policy</a>）</td>
             </tr>
+            <tr>
+              <td>RevenueCat SDK</td>
+              <td>RevenueCat, Inc.（美国）</td>
+              <td>读取会员商品、验证购买、判断会员权益，统计购买和订阅情况</td>
+              <td>随机生成的用户标识、设备标识、设备和应用信息、IP 地址、最近使用时间、购买信息</td>
+              <td>RevenueCat 隐私政策（英文）：<a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener noreferrer">https://www.revenuecat.com/privacy</a></td>
+            </tr>
           </tbody>
         </table>
       </div>
 
       <h3>（四）购买会员</h3>
-      <p>会员订阅和购买通过 Apple 的 App 内购买完成，支付信息由 Apple 处理，我们无法获取您的支付账户或银行卡信息。本 App 在设备本地验证购买凭证，用于判断您是否享有会员权益。</p>
+      <p>会员订阅和购买通过 Apple 的 App 内购买完成，支付信息由 Apple 处理，我们和 RevenueCat 都无法获取您的支付账户或银行卡信息。</p>
+      <p>在 iPhone 上，本 App 使用 RevenueCat 的 SDK 读取会员商品、验证购买凭证、判断您是否享有会员权益；我们也通过 RevenueCat 的后台查看购买和订阅的统计。Apple Watch 版不含这个 SDK，它在手表本机读取 Apple 的购买记录，并接收 iPhone 同步的会员状态。</p>
+      <p><strong>什么时候启动</strong>：本 App 每次启动时都会初始化 RevenueCat，早于您在首次打开的弹窗中作出选择。「同意 / 不同意」和「使用统计」开关不影响它，您不购买会员时它也会发送下面除购买信息以外的内容。如果您不希望 RevenueCat 收集这些信息，请停止使用并卸载本 App。</p>
+      <p><strong>RevenueCat 收集的信息</strong>：</p>
+      <ul>
+        <li><strong>用户标识</strong>：RevenueCat 在首次启动时随机生成，不含您的姓名、手机号或 Apple ID</li>
+        <li><strong>设备标识</strong>：IDFV（同一开发者的 App 共用的设备标识）</li>
+        <li><strong>设备和应用信息</strong>：设备型号、操作系统版本、首选语言、App Store 所在国家或地区、App 包名和版本、App 是否在后台</li>
+        <li><strong>网络信息</strong>：IP 地址。RevenueCat 的文档写明，它用 IP 地址判断国家或地区，之后不保存 IP 地址</li>
+        <li><strong>使用情况</strong>：最近一次使用本 App 的时间</li>
+        <li><strong>购买信息</strong>（购买、恢复购买或同步购买记录时）：Apple 签名的交易凭证和 App 获取凭证、商品、价格、币种、购买时间，以及试用、续订、到期和退款状态</li>
+      </ul>
+      <p><strong>不会发给 RevenueCat</strong>：练习记录、月薪、身体数据、日历内容、昵称。本 App 没有开启它的广告归因功能。</p>
+      <p><strong>向境外提供个人信息</strong>：上述信息会传到美国，存储在 RevenueCat 使用的亚马逊云（AWS）美国数据中心。</p>
+      <ul>
+        <li><strong>境外接收方</strong>：RevenueCat, Inc.，地址 1032 E Brandon Blvd #3003, Brandon, FL 33511, United States，邮箱 <a href="mailto:compliance@revenuecat.com">compliance@revenuecat.com</a></li>
+        <li><strong>处理目的</strong>：验证购买、管理会员权益、统计购买和订阅情况</li>
+        <li><strong>处理方式</strong>：受我们委托接收、存储、查询和统计</li>
+        <li><strong>信息种类</strong>：上面列出的「RevenueCat 收集的信息」</li>
+        <li><strong>您如何行使权利</strong>：请按第八条联系我们，由我们在 RevenueCat 后台处理，或要求 RevenueCat 协助。RevenueCat 的隐私政策写明，最终用户应先联系 App 的开发者</li>
+      </ul>
     </section>
 
     <section id="storage" class="card doc-section">
@@ -230,21 +258,23 @@
       <ol>
         <li>本地信息保存在您的设备上，直到您删除相关记录或卸载本 App。</li>
         <li>统计 SDK 收集的信息由友盟+ 存储。友盟+ 的隐私政策写明，数据储存在中国境内，只在实现其政策所述目的所需的期限内保留；友盟+ 没有公布具体的保存时长。</li>
+        <li>RevenueCat 收集的信息存储在美国。RevenueCat 没有公布这类信息的具体保存时长；它的数据处理协议写明，我们停止使用它的服务后，它会按协议约定的期限删除这些信息。</li>
       </ol>
     </section>
 
     <section id="sharing" class="card doc-section">
       <h2>四、信息的共享、转让与公开披露</h2>
-      <p>我们不会与任何公司、组织和个人共享、转让、公开披露您的个人信息，但以下情形除外：（1）事先获得您的明确同意；（2）根据法律法规、法律程序、诉讼或政府主管部门强制性要求；（3）上文第二条（三）所述，由统计 SDK 发送给友盟+ 的信息。</p>
+      <p>我们不会与任何公司、组织和个人共享、转让、公开披露您的个人信息，但以下情形除外：（1）事先获得您的明确同意；（2）根据法律法规、法律程序、诉讼或政府主管部门强制性要求；（3）上文第二条（三）所述，由统计 SDK 发送给友盟+ 的信息；（4）上文第二条（四）所述，发送给 RevenueCat 的信息。</p>
     </section>
 
     <section id="rights" class="card doc-section">
       <h2>五、您的权利</h2>
       <ol>
         <li><strong>查看与删除</strong>：您可在 App 内查看练习记录。月薪在「我 → 设置 → 带薪练计算器」中删除；小腿围在「计划 → 已加入的计划 → 小腿围记录」中删除；每周感受自评不能单独删除，会随全部数据一起删除。要删除全部数据，请在「我 → 设置 → 隐私与数据」中点「删除本机全部数据」。已写入 Apple「健康」App 的训练记录不会随之删除，需要您在「健康」App 中自行删除。</li>
-        <li><strong>撤回同意</strong>：您可在「我 → 设置 → 隐私与数据」中关闭「使用统计」。关闭时会记录最后一条「已关闭统计」的事件，之后本 App 不再记录新的使用事件；此前已记录的事件可能仍会发出，友盟+ 统计 SDK 也<strong>仍会在每次打开 App 时发送设备信息和启动、使用时长信息</strong>。您也可随时在系统设置中关闭任一权限。</li>
+        <li><strong>撤回同意</strong>：您可在「我 → 设置 → 隐私与数据」中关闭「使用统计」。关闭时会记录最后一条「已关闭统计」的事件，之后本 App 不再记录新的使用事件；此前已记录的事件可能仍会发出，友盟+ 统计 SDK 也<strong>仍会在每次打开 App 时发送设备信息和启动、使用时长信息</strong>。关闭「使用统计」也不影响 RevenueCat，见第二条（四）。您也可随时在系统设置中关闭任一权限。</li>
         <li><strong>删除友盟+ 收集的信息</strong>：您可在友盟+ 的页面 <a href="https://outdip.umeng.com/opt_out.html" target="_blank" rel="noopener noreferrer">https://outdip.umeng.com/opt_out.html</a> 提交申请，也可按第八条的方式联系我们协助。</li>
-        <li><strong>注销</strong>：本 App 没有账号，卸载 App 即删除本 App 保存在设备上的数据；友盟+ 统计 SDK 生成的设备标识可能会保留（部分存在系统钥匙串中），重新安装后仍可能被识别为同一台设备；已写入 Apple「健康」App 的训练记录需要您在「健康」App 中自行删除。</li>
+        <li><strong>删除 RevenueCat 收集的信息</strong>：在本 App 内「删除本机全部数据」不会删除这部分信息。请按第八条的方式联系我们，并附上 Apple 购买收据中的订单号，我们会在 RevenueCat 后台找到对应记录并删除。如果您没有购买过会员，本 App 目前不显示 RevenueCat 的用户标识，我们可能无法找到对应记录。删除这些信息不会取消订阅，取消订阅请在 iPhone「设置」中操作。</li>
+        <li><strong>注销</strong>：本 App 没有账号，卸载 App 即删除本 App 保存在设备上的数据；友盟+ 统计 SDK 生成的设备标识可能会保留（部分存在系统钥匙串中），重新安装后仍可能被识别为同一台设备；已发给 RevenueCat 的信息不会随卸载删除；已写入 Apple「健康」App 的训练记录需要您在「健康」App 中自行删除。</li>
         <li>如您对上述操作有疑问，可通过第八条的方式联系我们，我们将在 15 个工作日内答复。</li>
       </ol>
     </section>
