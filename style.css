@@ -387,6 +387,11 @@ h1.page-title {
   font-weight: 700;
 }
 
+.doc-section a,
+.faq-answer a {
+  overflow-wrap: anywhere;
+}
+
 .doc-section ol,
 .doc-section ul {
   margin: 0 0 12px;
